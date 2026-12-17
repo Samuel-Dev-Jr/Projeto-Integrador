@@ -13,7 +13,11 @@ const banco = mysql.createPool({
     password: process.env.DB_SENHA,
     database: process.env.DB_NOME,
     // no máximo 10 conexões ao mesmo tempo; os pedidos a mais esperam a vez
-    connectionLimit: 10
+    connectionLimit: 10,
+    // devolve datas como texto ("2026-10-05 10:15:00"), sem o fuso mudar a hora
+    dateStrings: true,
+    // devolve DECIMAL como número (61) e não como texto ("61")
+    decimalNumbers: true
 });
 
 module.exports = banco;

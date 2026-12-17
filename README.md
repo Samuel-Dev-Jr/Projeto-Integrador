@@ -59,7 +59,15 @@ Projeto-Integrador/
 │   │   └── login.js       login com GitHub, Google e e-mail (Firebase)
 │   └── img/               logos e ilustrações usadas no site
 ├── backend/               o servidor e o banco (MySQL)
-│   ├── package.json       as bibliotecas do servidor (express, mysql2, dotenv)
+│   ├── package.json       as bibliotecas do servidor (express, mysql2, dotenv, firebase-admin)
+│   ├── .env.example       o molde do .env (copie, renomeie para .env e preencha)
+│   ├── src/
+│   │   ├── servidor.js    liga a API e passa cada pedido pelos middlewares
+│   │   ├── banco.js       a ligação com o MySQL
+│   │   ├── middlewares/   login, CORS, limite de pedidos, id válido, dono e erros
+│   │   ├── models/        o SQL de cada parte (a criar, nas 5 partes das tarefas)
+│   │   ├── controllers/   o que cada rota responde (a criar)
+│   │   └── rotas/         os endereços da API (a criar)
 │   └── banco/
 │       ├── criar-tabelas.sql   cria o banco e as 7 tabelas
 │       ├── dados-exemplo.sql   dados para testar
@@ -88,6 +96,8 @@ Cada pessoa trabalha nos **seus** arquivos. Assim duas pessoas nunca editam a me
 | Painel | Samuel | `frontend/dashboard.html`, `frontend/css/dashboard.css`, `frontend/js/dashboard.js` (a criar) |
 | Banco: tabelas | Breno | `backend/banco/criar-tabelas.sql` |
 | Banco: dados de exemplo e buscas | Joe | `backend/banco/dados-exemplo.sql` e `backend/banco/consultas.sql` |
+| Base do servidor | Aline | `backend/src/servidor.js`, `backend/src/banco.js` e `backend/src/middlewares/` |
+| API (5 partes) | Todos | Cada um os seus arquivos em `backend/src/`, como diz o [docs/tarefas-backend.md](docs/tarefas-backend.md) |
 
 - No fim do `<head>` do `login.html` há duas linhas da animação de entrada: o `<style>` com `@view-transition` e o link do `css/login-entrada.css`. O resto da tela é livre; essas duas ficam. Se o Git der conflito nesse trecho, fiquem com as duas versões.
 - Cada página nova tem **um HTML e um CSS com o mesmo nome**, como `login.html` e `css/login.css`.
@@ -98,15 +108,7 @@ Cada pessoa trabalha nos **seus** arquivos. Assim duas pessoas nunca editam a me
 
 - Senha, token e chave **nunca** vão para o GitHub. Eles ficam num arquivo `.env`, que o `.gitignore` já bloqueia.
 - Junto de cada `.env` vai um `.env.example` com os mesmos nomes e **sem os valores**, para todo mundo saber o que preencher. O nome tem de ser exatamente `.env.example`.
-- O banco vai usar `backend/.env` quando o servidor for se ligar a ele (ainda não precisa):
-
-  ```
-  DB_HOST=localhost
-  DB_USUARIO=
-  DB_SENHA=
-  DB_NOME=spycode
-  ```
-
+- O servidor usa o `backend/.env`. Para criar o seu, copie o `backend/.env.example`, dê o nome `.env` para a cópia e preencha (o passo a passo está no [docs/tarefas-backend.md](docs/tarefas-backend.md)).
 - O login não usa `.env`: a configuração do Firebase no `login.js` é feita para ser vista no navegador.
 
 ## Cores e fontes

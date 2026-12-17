@@ -14,8 +14,6 @@ O trabalho está dividido em **5 partes**, uma para cada pessoa. Ficaram só as 
 
 > Quem quiser trocar de parte combina no grupo. Qualquer dúvida, chamem o Samuel.
 
-> **Atenção:** a base do servidor (a da Aline) ainda está entrando na `main`. Esperem o Samuel avisar no grupo para começar a programar. Até lá, dá para ler e entender a sua parte.
-
 ## O que já está pronto
 
 A Aline já fez a base do servidor em `backend/src/`. Vocês só **usam** estes arquivos, sem mudar nada neles. A única exceção é tirar o `//` da linha da sua parte no `servidor.js` (explicado no molde, mais abaixo).
@@ -80,7 +78,7 @@ Se aparecer `SpyCode: API ligada em http://localhost:3000`, deu certo. O `npm ru
 
 Toda a API exige login. Para testar, você precisa do **token** do Firebase:
 
-1. Abra o `frontend/login.html` com o **Live Server** e entre com o **Google** (é o jeito mais rápido).
+1. Abra o `frontend/login.html` com o **Live Server** e entre com o **Google** (é o jeito mais rápido). Se preferir e-mail e senha, confirme antes o e-mail pelo link que chega na caixa de entrada: sem a confirmação, a API trata a conta como sem cadastro e responde **403**.
 2. Depois de entrar, abra o `login.html` de novo, aperte **F12** e vá na aba **Console**.
 3. Digite a linha abaixo e aperte Enter:
 

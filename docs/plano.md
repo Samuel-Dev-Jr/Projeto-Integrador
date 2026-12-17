@@ -34,8 +34,8 @@ Breno e Joe podem fazer essa fase juntos.
 - [ ] No Firebase, ligar as três formas de entrar: Google, GitHub e e-mail com senha. Hoje elas só simulam.
 - [ ] Para entrar com GitHub, criar o cadastro do SpyCode no próprio GitHub (chamado OAuth App) e colar as chaves no Firebase. O Samuel faz essa parte com vocês.
 - [ ] No Firebase, autorizar o endereço do Live Server (`127.0.0.1`).
-- [ ] Fazer funcionar o "Criar conta" e o "Esqueci minha senha". Hoje não funcionam.
-- [ ] Trocar as janelinhas de alerta por avisos na própria tela, como "E-mail ou senha incorretos".
+- [ ] Fazer funcionar o "Criar conta" e o "Esqueci minha senha". (O código já foi feito pela Aline; falta testar com o e-mail e senha ligado no Firebase. O "Criar conta" manda um link para confirmar o e-mail.)
+- [x] Trocar as janelinhas de alerta por avisos na própria tela, como "E-mail ou senha incorretos". (Feito pela Aline.)
 - [ ] Depois de entrar, levar a pessoa para o Painel. É só ligar a tela nova; o Samuel faz com vocês.
 - [ ] Testar as três formas de entrar, a senha errada e o campo vazio, como o professor passou nas últimas aulas.
 

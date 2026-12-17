@@ -6,15 +6,13 @@
 // =================================
 
 // Lê o arquivo .env antes de tudo, para os outros arquivos já terem as variáveis
-require("dotenv").config();
+require("dotenv").config({ quiet: true });
 
 const express = require("express");
 
 const cors = require("./middlewares/cors");
 const limitePedidos = require("./middlewares/limitePedidos");
-const { autenticacao, exigirCadastro } = require("./middlewares/autenticacao");
-const validarId = require("./middlewares/validarId");
-const donoDoEscaneamento = require("./middlewares/donoDoEscaneamento");
+const { autenticacao } = require("./middlewares/autenticacao");
 const { rotaNaoEncontrada, tratarErros } = require("./middlewares/erros");
 
 const app = express();
@@ -36,25 +34,24 @@ app.use(express.json({ limit: "100kb" }));
 app.use("/api", autenticacao);
 
 
-// ---------- ROTAS (exemplos, para mostrar onde cada middleware entra) ----------
-// As rotas de verdade vão para a pasta src/rotas/ (planejamento, parte 9).
+// ---------- ROTAS ----------
+// Cada parte das tarefas (docs/tarefas-backend.md) tem a sua linha.
+// Quando a sua parte funcionar, tire o // da SUA linha e de nenhuma outra.
 
-// Só precisa de login: funciona até no primeiro acesso, antes do cadastro
-app.get("/api/eu", function (req, res) {
-    res.json(req.usuario);
-});
+// Parte 1 - Conexões
+// app.use("/api/conexoes", require("./rotas/conexaoRotas"));
 
-// Precisa de login, de cadastro, de um id válido e de ser o dono
-app.get(
-    "/api/escaneamentos/:id",
-    exigirCadastro,
-    validarId("id"),
-    donoDoEscaneamento,
-    function (req, res) {
-        // Aqui a rota já sabe que o escaneamento existe e é da pessoa
-        res.json({ id_escaneamento: req.params.id });
-    }
-);
+// Parte 2 - Histórico
+// app.use("/api/repositorios", require("./rotas/repositorioRotas"));
+
+// Parte 3 - Um escaneamento
+// app.use("/api/escaneamentos", require("./rotas/escaneamentoRotas"));
+
+// Parte 4 - Achados
+// app.use("/api/escaneamentos", require("./rotas/achadoRotas"));
+
+// Parte 5 - Minha conta
+// app.use("/api", require("./rotas/contaRotas"));
 
 
 // ---------- FIM: SEMPRE DEPOIS DE TODAS AS ROTAS ----------

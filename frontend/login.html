@@ -25,6 +25,9 @@
     <!-- o que acontece quando a pessoa clica em cada botão desta tela -->
     <script src="js/login.js" defer></script>
 
+    <!-- a animação de entrada desta tela (num arquivo separado do login.css, para não misturar).
+         O <style> liga a troca animada de página vinda do site: ele fica escrito aqui porque o
+         navegador decide se anima antes de o arquivo .css terminar de carregar -->
     <style media="(prefers-reduced-motion: no-preference)">
         @view-transition {
             navigation: auto;
@@ -46,10 +49,10 @@
 
             <div class="ilustracao" id="ilustracao">
 
-               <img id="img-login" src="img/login-ilustracao.png" alt="">
+                <img id="img-login" src="img/login-ilustracao.png" alt="">
 
             </div>
-            
+
             <div class="texto">
 
                 <h1>Identifique-se, agente.</h1>
@@ -117,8 +120,6 @@
 
                 <!-- aqui o login.js escreve os avisos, no lugar do alert() -->
                 <p class="mensagem" role="alert"></p>
-
-             
 
                 <div class="aviso">
                     <i class="bi bi-info-circle"></i>

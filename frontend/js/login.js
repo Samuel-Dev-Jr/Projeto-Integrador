@@ -181,7 +181,7 @@ if (linkCriarConta && inputEmail && inputSenha) {
         evento.preventDefault();
         mensagem.textContent = "";
 
-             const email = inputEmail.value.trim();
+        const email = inputEmail.value.trim();
         const senha = inputSenha.value;
 
         // Se faltar algum campo:
@@ -199,7 +199,11 @@ if (linkCriarConta && inputEmail && inputSenha) {
             .then(function (resposta) {
                 const usuario = resposta.user;
                 const nomePadrao = email.split("@")[0] || "Agente";
-                entrarComSucesso(usuario.displayName || nomePadrao, usuario.email);
+
+                // Manda o link de confirmação: a API só aceita a conta depois que o e-mail for confirmado
+                return usuario.sendEmailVerification().then(function () {
+                    entrarComSucesso(usuario.displayName || nomePadrao, usuario.email);
+                });
             })
             .catch(function (erro) {
                 mostrarErro(erro);

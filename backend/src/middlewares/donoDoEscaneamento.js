@@ -1,6 +1,6 @@
 
 
-const banco = require("../conexao");
+const banco = require("../banco");
 
 async function donoDoEscaneamento(req, res, next) {
     const [linhas] = await banco.query(

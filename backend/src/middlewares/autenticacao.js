@@ -4,7 +4,7 @@
 
 const { initializeApp } = require("firebase-admin/app");
 const { getAuth } = require("firebase-admin/auth");
-const banco = require("../conexao");
+const banco = require("../banco");
 
 
 initializeApp({ projectId: process.env.FIREBASE_PROJECT_ID });
@@ -37,7 +37,14 @@ async function autenticacao(req, res, next) {
         [dadosToken.email]
     );
 
-    const desenvolvedor = linhas[0];
+    let desenvolvedor = linhas[0];
+
+    // Conta de e-mail e senha só vale depois de a pessoa confirmar o e-mail.
+    // Sem isso, alguém criaria uma conta com o e-mail de outra pessoa
+    // e veria os repositórios e os achados dela.
+    if (dadosToken.firebase.sign_in_provider === "password" && !dadosToken.email_verified) {
+        desenvolvedor = undefined;
+    }
 
   
     req.usuario = {

@@ -4,11 +4,19 @@
   "description": "Servidor do SpyCode: API em Node.js com Express e banco MySQL",
   "private": true,
   "main": "src/servidor.js",
+  "scripts": {
+    "start": "node src/servidor.js",
+    "dev": "node --watch src/servidor.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
+    "firebase-admin": "^14.7.0",
     "mysql2": "^3.26.7"
   }
 }
