@@ -1,18 +1,11 @@
-// =============================================================
-// authMiddleware.js - os "seguranças" das rotas
-//
-// verificarToken: confere se a pessoa está logada (token válido)
-//                 e se o funcionário continua ativo (RN06).
-// permitir:       confere se o perfil tem permissão para a rota
-//                 (matriz de permissões da documentação técnica).
-// =============================================================
+
 
 const jwt = require('jsonwebtoken');
 const db = require('../config/configDB');
 
 // ---------- 1. Está logado? ----------
 async function verificarToken(req, res, next) {
-    // O front manda o cabeçalho assim:  Authorization: Bearer eyJhbGci...
+   
     const header = req.headers.authorization;
     if (!header) {
         return res.status(401).json({ msg: 'Sem token! Faça login.' });
