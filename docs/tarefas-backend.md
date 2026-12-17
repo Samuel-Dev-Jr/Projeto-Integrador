@@ -4,14 +4,6 @@ Agora o SpyCode ganha a **API**: o servidor que o site chama para buscar os dado
 
 O trabalho está dividido em **5 partes**, uma para cada pessoa. Ficaram só as partes mais simples: quase todas só **leem** o banco, e todas seguem o mesmo molde das aulas (model, controller e rotas). Cada parte tem os **próprios arquivos**, então ninguém mexe no arquivo do outro e o Git não dá conflito.
 
-| Parte | O que faz | Quem |
-| --- | --- | --- |
-| 1. Conexões | Lista, conecta e desconecta os repositórios da pessoa | Samuel |
-| 2. Histórico | Os escaneamentos de um repositório, com o health de cada um | Breno |
-| 3. Um escaneamento | A situação, o health e o log de um escaneamento | Helena |
-| 4. Achados | Os achados de um escaneamento (o dossiê) | Joe |
-| 5. Minha conta | Quem está logado e excluir a conta | Aline |
-
 > Quem quiser trocar de parte combina no grupo. Qualquer dúvida, chamem o Samuel.
 
 ## O que já está pronto
