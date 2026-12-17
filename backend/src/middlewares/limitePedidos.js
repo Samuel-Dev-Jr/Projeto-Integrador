@@ -1,17 +1,8 @@
-// =================================
-//   MIDDLEWARE: LIMITE DE PEDIDOS
-//   Regra de segurança do planejamento (parte 10): "Limite de pedidos
-//   na própria API". Cada endereço de internet (IP) pode fazer no máximo
-//   MAXIMO pedidos a cada JANELA_MS. Passou disso, a API responde 429
-//   ("muitos pedidos") até a janela acabar. Isso impede que alguém
-//   derrube o servidor mandando milhares de pedidos seguidos.
-// =================================
 
 const JANELA_MS = 60 * 1000;   // 1 minuto
 const MAXIMO = 100;            // pedidos por minuto, por IP
 
-// Guarda, para cada IP, quantos pedidos ele fez e quando a janela dele acaba.
-// Fica na memória do servidor: se o servidor reiniciar, a contagem zera.
+
 const contagem = new Map();
 
 function limitePedidos(req, res, next) {
@@ -40,9 +31,7 @@ function limitePedidos(req, res, next) {
     next();
 }
 
-// A cada minuto, apaga da memória os IPs cuja janela já acabou,
-// para o Map não crescer para sempre.
-// O unref() deixa o servidor desligar normalmente mesmo com esse relógio ativo.
+
 setInterval(function () {
     const agora = Date.now();
     for (const [ip, registro] of contagem) {
