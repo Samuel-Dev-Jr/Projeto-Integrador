@@ -52,6 +52,8 @@ DB_SENHA=
 DB_NOME=spycode
 FIREBASE_PROJECT_ID=spycode-saneni
 ORIGEM_SITE=http://127.0.0.1:5500
+
+Feito!
 ```
 
 3. No terminal:
