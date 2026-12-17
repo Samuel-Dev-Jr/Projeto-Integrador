@@ -1,0 +1,14 @@
+{
+  "name": "spycode-backend",
+  "version": "1.0.0",
+  "description": "Servidor do SpyCode: API em Node.js com Express e banco MySQL",
+  "private": true,
+  "main": "src/servidor.js",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mysql2": "^3.26.7"
+  }
+}
