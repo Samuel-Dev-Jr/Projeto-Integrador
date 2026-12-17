@@ -1,29 +1,18 @@
-// =================================
+
 //   MIDDLEWARE: AUTENTICAÇÃO
-//   Planejamento, parte 8: "Todos os endereços exigem login".
-//
-//   Como funciona:
-//   1. Depois do login, o site pede ao Firebase um "token" (um texto
-//      assinado que prova quem a pessoa é) e manda esse token em cada
-//      pedido, no cabeçalho:  Authorization: Bearer <token>
-//   2. Aqui o servidor pergunta ao Firebase se o token é verdadeiro
-//      e não venceu. Ninguém consegue inventar um token válido.
-//   3. Se for válido, busca a pessoa na tabela desenvolvedor pelo e-mail
-//      e guarda tudo em req.usuario, para as rotas usarem.
-// =================================
+
 
 const { initializeApp } = require("firebase-admin/app");
 const { getAuth } = require("firebase-admin/auth");
 const banco = require("../conexao");
 
-// Para só CONFERIR tokens, o Firebase precisa apenas do id do projeto
-// (o mesmo projectId do login.js). Não precisa de senha nem de chave secreta.
+
 initializeApp({ projectId: process.env.FIREBASE_PROJECT_ID });
 
 async function autenticacao(req, res, next) {
     const cabecalho = req.headers.authorization || "";
 
-    // O cabeçalho tem de começar com "Bearer " e depois vem o token
+  
     if (!cabecalho.startsWith("Bearer ")) {
         return res.status(401).json({ erro: "Faça login para continuar." });
     }
@@ -50,10 +39,7 @@ async function autenticacao(req, res, next) {
 
     const desenvolvedor = linhas[0];
 
-    // Daqui em diante, qualquer rota sabe quem está fazendo o pedido.
-    // id_desenvolvedor fica null se a pessoa entrou no Firebase mas ainda
-    // não está na tabela (o primeiro acesso, por exemplo). A rota /api/eu
-    // é quem decide o que fazer nesse caso.
+  
     req.usuario = {
         uid: dadosToken.uid,
         email: dadosToken.email,
@@ -64,8 +50,7 @@ async function autenticacao(req, res, next) {
     next();
 }
 
-// Para as rotas que só funcionam com a pessoa já cadastrada na tabela
-// desenvolvedor (todas, menos a /api/eu). Use sempre DEPOIS da autenticacao.
+
 function exigirCadastro(req, res, next) {
     if (!req.usuario || req.usuario.id_desenvolvedor === null) {
         return res.status(403).json({ erro: "Termine o cadastro antes de continuar." });
