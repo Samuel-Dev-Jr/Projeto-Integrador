@@ -147,10 +147,6 @@ if (btnGithub) {
     });
 }
 
-
-// Confirmação
-console.log("SpyCode: login carregado e Firebase conectado ✔");
-
 // ---------- 7. ESQUECI MINHA SENHA ----------
 
 if (linkEsqueciSenha && inputEmail) {
@@ -168,7 +164,7 @@ if (linkEsqueciSenha && inputEmail) {
 
         autenticacao.sendPasswordResetEmail(email)
             .then(function () {
-                mensagem.textContent = "Enviamos um link de recuperação para " + email + ". Confira sua caixa de entrada e o spam.";
+                mensagem.textContent = "Se esse e-mail tiver conta, enviamos um link para trocar a senha. Confira também o spam.";
             })
             .catch(function (erro) {
                 mostrarErro(erro);
@@ -185,30 +181,20 @@ if (linkCriarConta && inputEmail && inputSenha) {
         evento.preventDefault();
         mensagem.textContent = "";
 
-        let email = inputEmail.value.trim();
-        let senha = inputSenha.value;
+             const email = inputEmail.value.trim();
+        const senha = inputSenha.value;
 
-        // Se o usuário clicou em "Criar conta" sem preencher o formulário, pede no navegador
-        if (email === "") {
-            const emailDigitado = window.prompt("Digite seu e-mail para criar a conta:");
-            if (!emailDigitado) {
-                mensagem.textContent = "Criação de conta cancelada.";
-                return;
+        // Se faltar algum campo:
+        if (email === "" || senha === "") {
+            mensagem.textContent = "Para criar a conta, preencha o e-mail e uma senha (mínimo de 6 caracteres) e clique em Criar conta de novo.";
+            if (email === "") {
+                inputEmail.focus();
+            } else {
+                inputSenha.focus();
             }
-            email = emailDigitado.trim();
-            inputEmail.value = email;
+            return;
         }
-
-        if (senha === "") {
-            const senhaDigitada = window.prompt("Crie uma senha (mínimo de 6 caracteres):");
-            if (!senhaDigitada) {
-                mensagem.textContent = "Criação de conta cancelada.";
-                return;
-            }
-            senha = senhaDigitada;
-            inputSenha.value = senha;
-        }
-
+           
         autenticacao.createUserWithEmailAndPassword(email, senha)
             .then(function (resposta) {
                 const usuario = resposta.user;
@@ -221,3 +207,7 @@ if (linkCriarConta && inputEmail && inputSenha) {
             });
     });
 }
+
+// Confirmação
+console.log("SpyCode: login carregado e Firebase conectado ✔");
+
