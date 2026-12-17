@@ -1,8 +1,7 @@
-// =================================
+
 //   SPYCODE - LOGIN (ARQUIVO ÚNICO)
-//   Configuração do Firebase + login no mesmo arquivo,
-//   para não depender de outro arquivo JS.
-// =================================
+//   Configuração do Firebase + login no mesmo arquivo
+
 
 
 // ---------- 1. CONFIGURAÇÃO DO FIREBASE ----------
@@ -33,36 +32,42 @@ const PAGINA_DESTINO = "dashboard.html";
 
 // ---------- 2. ELEMENTOS DO HTML ----------
 
-// Lado esquerdo
-const logoImg = document.getElementById("logo-img");
-const ilustracao = document.getElementById("ilustracao");
-const imgLogin = document.getElementById("img-login");
-
-// Card do lado direito
-const card = document.querySelector(".card");
-
 // Botões de login social
 const btnGithub = document.querySelector(".github");
 const btnGoogle = document.querySelector(".btngoogle");
 
-// Formulário de e-mail e senha
 const formLogin = document.querySelector(".card form");
 const inputEmail = document.querySelector('input[type="email"]');
 const inputSenha = document.getElementById("senha");
 const btnEntrar = document.querySelector(".entrar");
 
-// Links e aviso
+
 const linkEsqueciSenha = document.querySelector(".senha-titulo a");
 const linkCriarConta = document.querySelector(".cadastro a");
-const aviso = document.querySelector(".aviso");
 
 
-// ---------- 3. FUNÇÃO DE APOIO ----------
+const mensagem = document.querySelector(".mensagem");
+
+
+// ---------- 3. FUNÇÕES DE APOIO ----------
+
+const mensagens = {
+    "auth/invalid-credential": "E-mail ou senha incorretos.",
+    "auth/invalid-email": "Esse e-mail não parece válido.",
+    "auth/email-already-in-use": "Já existe uma conta com esse e-mail.",
+    "auth/weak-password": "A senha precisa ter pelo menos 6 caracteres.",
+    "auth/popup-closed-by-user": "A janela foi fechada antes de terminar.",
+    "auth/account-exists-with-different-credential": "Esse e-mail já entrou por outro método (Google ou GitHub)."
+};
+
+
+function mostrarErro(erro) {
+    mensagem.textContent = mensagens[erro.code] || "Não foi possível entrar. Tente de novo.";
+}
 
 // Guarda nome e e-mail do usuário e leva para a próxima página
 function entrarComSucesso(nome, email) {
     localStorage.setItem("usuario", JSON.stringify({ nome, email }));
-    alert(`Bem-vindo, ${nome}!`);
     window.location.href = PAGINA_DESTINO;
 }
 
@@ -73,11 +78,13 @@ if (formLogin && inputEmail && inputSenha) {
     formLogin.addEventListener("submit", function (evento) {
         evento.preventDefault();
 
+        mensagem.textContent = "";
+
         const email = inputEmail.value.trim();
         const senha = inputSenha.value;
 
         if (email === "" || senha === "") {
-            alert("Agente, por favor preencha todos os campos!");
+            mensagem.textContent = "Agente, preencha o e-mail e a senha."; 
             return;
         }
 
@@ -87,8 +94,8 @@ if (formLogin && inputEmail && inputSenha) {
                 entrarComSucesso(usuario.displayName || "Agente", usuario.email);
             })
             .catch(function (erro) {
-                alert("E-mail ou senha incorretos!");
-                console.log("Erro de login:", erro.message);
+                mostrarErro(erro); 
+                console.log("Erro de login:", erro.code, erro.message);
             });
     });
 }
@@ -98,14 +105,16 @@ if (formLogin && inputEmail && inputSenha) {
 
 if (btnGoogle) {
     btnGoogle.addEventListener("click", function () {
+        mensagem.textContent = ""; 
+
         autenticacao.signInWithPopup(provedorGoogle)
             .then(function (resposta) {
                 const usuario = resposta.user;
                 entrarComSucesso(usuario.displayName, usuario.email);
             })
             .catch(function (erro) {
-                alert("Erro ao entrar com Google.");
-                console.log("Erro Google:", erro.message);
+                mostrarErro(erro); 
+                console.log("Erro Google:", erro.code, erro.message);
             });
     });
 }
@@ -115,12 +124,13 @@ if (btnGoogle) {
 
 if (btnGithub) {
     btnGithub.addEventListener("click", function () {
+        mensagem.textContent = ""; 
+
         autenticacao.signInWithPopup(provedorGithub)
             .then(function (resposta) {
                 const usuario = resposta.user;
 
-                // No GitHub, nome e e-mail podem vir vazios;
-                // nesse caso usamos o nome de usuário da conta.
+               
                 const nomeGithub = resposta.additionalUserInfo
                     ? resposta.additionalUserInfo.username
                     : null;
@@ -131,12 +141,73 @@ if (btnGithub) {
                 );
             })
             .catch(function (erro) {
-                alert("Erro ao entrar com GitHub.");
-                console.log("Erro GitHub:", erro.message);
+                mostrarErro(erro); 
+                console.log("Erro GitHub:", erro.code, erro.message);
+            });
+    });
+}
+
+// ---------- 7. ESQUECI MINHA SENHA ----------
+
+if (linkEsqueciSenha && inputEmail) {
+    linkEsqueciSenha.addEventListener("click", function (evento) {
+        evento.preventDefault();
+        mensagem.textContent = "";
+
+        const email = inputEmail.value.trim();
+
+        if (email === "") {
+            mensagem.textContent = "Agente, digite seu e-mail no campo acima para enviar o link de redefinição.";
+            inputEmail.focus();
+            return;
+        }
+
+        autenticacao.sendPasswordResetEmail(email)
+            .then(function () {
+                mensagem.textContent = "Se esse e-mail tiver conta, enviamos um link para trocar a senha. Confira também o spam.";
+            })
+            .catch(function (erro) {
+                mostrarErro(erro);
+                console.log("Erro ao redefinir senha:", erro.code, erro.message);
             });
     });
 }
 
 
-// Confirmação no Console de que o arquivo carregou inteiro
+// ---------- 8. CRIAR NOVA CONTA ----------
+
+if (linkCriarConta && inputEmail && inputSenha) {
+    linkCriarConta.addEventListener("click", function (evento) {
+        evento.preventDefault();
+        mensagem.textContent = "";
+
+             const email = inputEmail.value.trim();
+        const senha = inputSenha.value;
+
+        // Se faltar algum campo:
+        if (email === "" || senha === "") {
+            mensagem.textContent = "Para criar a conta, preencha o e-mail e uma senha (mínimo de 6 caracteres) e clique em Criar conta de novo.";
+            if (email === "") {
+                inputEmail.focus();
+            } else {
+                inputSenha.focus();
+            }
+            return;
+        }
+           
+        autenticacao.createUserWithEmailAndPassword(email, senha)
+            .then(function (resposta) {
+                const usuario = resposta.user;
+                const nomePadrao = email.split("@")[0] || "Agente";
+                entrarComSucesso(usuario.displayName || nomePadrao, usuario.email);
+            })
+            .catch(function (erro) {
+                mostrarErro(erro);
+                console.log("Erro ao criar conta:", erro.code, erro.message);
+            });
+    });
+}
+
+// Confirmação
 console.log("SpyCode: login carregado e Firebase conectado ✔");
+

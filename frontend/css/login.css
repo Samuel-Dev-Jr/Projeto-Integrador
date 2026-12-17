@@ -4,6 +4,12 @@
 }
 
 
+.card .mensagem {
+    margin: 12px 0 0;
+    color: #FF5C6C;
+    font-size: 14px;
+    min-height: 1.2em;
+}
 /* //LADO ESQUERDO// */
 
 .esquerda {
