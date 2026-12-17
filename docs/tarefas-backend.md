@@ -28,6 +28,7 @@ A Aline já fez a base do servidor em `backend/src/`. Vocês só **usam** estes 
 git checkout branch-SeuNome
 git pull origin main
 ```
+Feito
 
 ### 2. Monte o banco no XAMPP
 
@@ -38,6 +39,7 @@ git pull origin main
 ```sql
 UPDATE spycode.desenvolvedor SET email = 'seu-email@gmail.com' WHERE id_desenvolvedor = 1;
 ```
+Feito
 
 ### 3. Ligue o servidor
 
@@ -67,6 +69,8 @@ npm run dev
 Se aparecer `SpyCode: API ligada em http://localhost:3000`, deu certo. O `npm run dev` reinicia o servidor sozinho a cada vez que você salva um arquivo.
 
 > O `.env` **nunca** vai para o GitHub. O `.gitignore` já bloqueia.
+>
+> Feito
 
 ### 4. Pegue o seu token de login, para testar
 
