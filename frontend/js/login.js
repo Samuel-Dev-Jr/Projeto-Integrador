@@ -150,3 +150,74 @@ if (btnGithub) {
 
 // Confirmação
 console.log("SpyCode: login carregado e Firebase conectado ✔");
+
+// ---------- 7. ESQUECI MINHA SENHA ----------
+
+if (linkEsqueciSenha && inputEmail) {
+    linkEsqueciSenha.addEventListener("click", function (evento) {
+        evento.preventDefault();
+        mensagem.textContent = "";
+
+        const email = inputEmail.value.trim();
+
+        if (email === "") {
+            mensagem.textContent = "Agente, digite seu e-mail no campo acima para enviar o link de redefinição.";
+            inputEmail.focus();
+            return;
+        }
+
+        autenticacao.sendPasswordResetEmail(email)
+            .then(function () {
+                mensagem.textContent = "Enviamos um link de recuperação para " + email + ". Confira sua caixa de entrada e o spam.";
+            })
+            .catch(function (erro) {
+                mostrarErro(erro);
+                console.log("Erro ao redefinir senha:", erro.code, erro.message);
+            });
+    });
+}
+
+
+// ---------- 8. CRIAR NOVA CONTA ----------
+
+if (linkCriarConta && inputEmail && inputSenha) {
+    linkCriarConta.addEventListener("click", function (evento) {
+        evento.preventDefault();
+        mensagem.textContent = "";
+
+        let email = inputEmail.value.trim();
+        let senha = inputSenha.value;
+
+        // Se o usuário clicou em "Criar conta" sem preencher o formulário, pede no navegador
+        if (email === "") {
+            const emailDigitado = window.prompt("Digite seu e-mail para criar a conta:");
+            if (!emailDigitado) {
+                mensagem.textContent = "Criação de conta cancelada.";
+                return;
+            }
+            email = emailDigitado.trim();
+            inputEmail.value = email;
+        }
+
+        if (senha === "") {
+            const senhaDigitada = window.prompt("Crie uma senha (mínimo de 6 caracteres):");
+            if (!senhaDigitada) {
+                mensagem.textContent = "Criação de conta cancelada.";
+                return;
+            }
+            senha = senhaDigitada;
+            inputSenha.value = senha;
+        }
+
+        autenticacao.createUserWithEmailAndPassword(email, senha)
+            .then(function (resposta) {
+                const usuario = resposta.user;
+                const nomePadrao = email.split("@")[0] || "Agente";
+                entrarComSucesso(usuario.displayName || nomePadrao, usuario.email);
+            })
+            .catch(function (erro) {
+                mostrarErro(erro);
+                console.log("Erro ao criar conta:", erro.code, erro.message);
+            });
+    });
+}
