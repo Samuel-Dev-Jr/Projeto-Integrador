@@ -4,6 +4,7 @@ Site que audita a segurança de repositórios do GitHub e explica cada problema 
 É o Projeto Integrador do curso de Desenvolvimento Full Stack do Senac.
 
 - **O que cada um está fazendo agora e por onde começar:** [docs/plano.md](docs/plano.md)
+- **Tarefas do backend** (as 5 partes da API, com passo a passo e testes): [docs/tarefas-backend.md](docs/tarefas-backend.md)
 - **Como o sistema vai funcionar** (tecnologias, banco, telas e o mapa das partes): [docs/planejamento.md](docs/planejamento.md)
 - **Modelagem do banco** (requisitos, modelo conceitual, modelo lógico e justificativas): [docs/modelagem/spycode-modelagem-de-dados.pdf](docs/modelagem/spycode-modelagem-de-dados.pdf)
 - **Protótipo das telas de depois do login:** canvas **SpyCode: telas da área logada** (peça o link ao Samuel)

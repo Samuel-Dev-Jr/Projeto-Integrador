@@ -115,7 +115,7 @@ Depois da conferência, o grupo divide o próximo momento.
 
 Ainda vão ser divididos. Pela ordem do [planejamento](planejamento.md#12-etapas), o que vem depois é:
 
-1. O servidor ligado ao banco e ao login.
+1. O servidor ligado ao banco e ao login. Já dividido em 5 partes: [tarefas-backend.md](tarefas-backend.md).
 2. A tela de Repositórios, com o health de cada projeto, buscando os dados do GitHub.
 3. O escaneamento, com os três motores.
 4. As telas de Análise em andamento e do Dossiê ligadas ao servidor.
