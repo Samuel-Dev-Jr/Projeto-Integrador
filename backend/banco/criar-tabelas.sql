@@ -33,12 +33,14 @@ DROP TABLE IF EXISTS desenvolvedor;
 -- ---------------------------------------------------------------------
 
 -- 1. desenvolvedor
+-- A senha não fica aqui: quem guarda e confere a senha é o Firebase.
+-- login (o usuário no GitHub) e token_github ficam vazios até a pessoa
+-- conectar o GitHub.
 CREATE TABLE desenvolvedor (
     id_desenvolvedor INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(120) NOT NULL,
     email VARCHAR(150) NOT NULL UNIQUE,
-    login VARCHAR(80) NOT NULL UNIQUE,
-    senha_hash VARCHAR(255) NOT NULL,
+    login VARCHAR(80) NULL UNIQUE,
     token_github VARCHAR(255) NULL,
     data_cadastro DATE NOT NULL DEFAULT (CURRENT_DATE)
 );

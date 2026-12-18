@@ -7,12 +7,12 @@
 USE spycode;
 
 -- 1. desenvolvedor
--- senha_hash e token_github são apenas textos de exemplo, não são
--- hashes nem tokens de verdade.
-INSERT INTO desenvolvedor (id_desenvolvedor, nome, email, login, senha_hash, token_github, data_cadastro) VALUES
-(1, 'Rafael Almeida',  'rafael.almeida@exemplo.com',  'rafael',  '$2b$10$exemploDeHashFicticioRafael000000000000000000000000000', 'enc:v1:token-ficticio-rafael', '2026-10-05'),
-(2, 'Marina Costa',    'marina.costa@exemplo.com',    'marina',  '$2b$10$exemploDeHashFicticioMarina000000000000000000000000000', 'enc:v1:token-ficticio-marina', '2026-10-08'),
-(3, 'Lucas Ferreira',  'lucas.ferreira@exemplo.com',  'lucas',   '$2b$10$exemploDeHashFicticioLucas0000000000000000000000000000', NULL,                         '2026-10-12');
+-- token_github é só um texto de exemplo, não é um token de verdade.
+-- O Lucas entrou com Google e ainda não conectou o GitHub: login e token vazios.
+INSERT INTO desenvolvedor (id_desenvolvedor, nome, email, login, token_github, data_cadastro) VALUES
+(1, 'Rafael Almeida',  'rafael.almeida@exemplo.com',  'rafael', 'enc:v1:token-ficticio-rafael', '2026-10-05'),
+(2, 'Marina Costa',    'marina.costa@exemplo.com',    'marina', 'enc:v1:token-ficticio-marina', '2026-10-08'),
+(3, 'Lucas Ferreira',  'lucas.ferreira@exemplo.com',  NULL,     NULL,                           '2026-10-12');
 
 -- 2. repositorio
 INSERT INTO repositorio (id_repositorio, url, repositorio_dono, repositorio_nome, visibilidade, branch_padrao) VALUES

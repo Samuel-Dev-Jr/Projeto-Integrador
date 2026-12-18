@@ -12,7 +12,7 @@
 USE spycode;
 
 -- ---------------------------------------------------------------------
--- 1. Todos os desenvolvedores (sem mostrar o hash da senha nem o token)
+-- 1. Todos os desenvolvedores (sem mostrar o token do GitHub)
 -- ---------------------------------------------------------------------
 SELECT id_desenvolvedor, nome, email, login, data_cadastro
 FROM desenvolvedor

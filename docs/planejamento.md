@@ -210,8 +210,7 @@ erDiagram
         int id_desenvolvedor PK
         varchar nome
         varchar email UK
-        varchar login UK
-        varchar senha_hash "nunca a senha pura"
+        varchar login UK "usuário no GitHub"
         varchar token_github "criptografado"
         date data_cadastro
     }
@@ -267,7 +266,7 @@ erDiagram
 
 | Tabela | O que guarda |
 | --- | --- |
-| `desenvolvedor` | Quem usa o SpyCode: nome, e-mail, login, a senha só como hash e o token do GitHub criptografado |
+| `desenvolvedor` | Quem usa o SpyCode: nome, e-mail, o usuário no GitHub (`login`) e o token do GitHub criptografado. A senha não fica no banco: quem guarda e confere a senha é o Firebase |
 | `repositorio` | Os repositórios do GitHub: endereço, dono, nome, visibilidade e branch padrão |
 | `conexao` | Qual desenvolvedor escolheu qual repositório, quando e com que permissão do GitHub. É a entidade associativa entre desenvolvedor e repositório |
 | `escaneamento` | Cada análise: o commit analisado, a situação, o início e o fim |
@@ -396,6 +395,7 @@ O trabalho é dividido aos poucos: cada momento tem uma parte para cada pessoa, 
 
 ## 13. Ainda em aberto
 
+- **A senha no banco.** O modelo lógico entregue na aula tem a coluna `senha_hash`. Como o login é pelo Firebase, que guarda e confere a senha, essa coluna saiu do `criar-tabelas.sql` em 17/12/2026. O `login` e o `token_github` passaram a aceitar vazio: só são preenchidos quando a pessoa conecta o GitHub.
 - **A linha do achado.** O modelo conceitual tem a linha do arquivo onde está o problema, mas o modelo lógico não tem essa coluna. Vale colocar, porque a tela mostra `arquivo:linha`.
 - **Faixas do health.** As faixas da parte 5 (90%, 70% e 50%) são uma sugestão.
 - **Ligar o login à API.** Hoje o login guarda só o nome e o e-mail no navegador. Para escanear, o site precisa mandar à API o token de login do Firebase e, no login com GitHub, o token do GitHub, que só aparece nesse momento.
