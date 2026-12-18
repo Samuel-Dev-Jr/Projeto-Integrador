@@ -9,6 +9,8 @@ const mysql = require("mysql2/promise");
 
 const banco = mysql.createPool({
     host: process.env.DB_HOST,
+    // 3306 é a porta padrão do MySQL; só muda se o XAMPP estiver em outra
+    port: Number(process.env.DB_PORTA) || 3306,
     user: process.env.DB_USUARIO,
     password: process.env.DB_SENHA,
     database: process.env.DB_NOME,
