@@ -1,5 +1,7 @@
 # Tarefas do backend: a API do SpyCode
 
+> **Em revisão (17/12/2026):** este documento está sendo refeito e vai ser trocado por uma versão só com o que falta na API, no banco e no backend. A base do servidor mudou: o cadastro já existe (`POST /api/cadastro` e `GET /api/eu`, em `backend/src/`), a coluna `senha_hash` saiu da tabela `desenvolvedor` e `login` passou a ser opcional. As partes abaixo ainda descrevem a versão antiga: **esperem a versão nova antes de começar a programar.**
+
 Agora o SpyCode ganha a **API**: o servidor que o site chama para buscar os dados do banco. O Painel e o Dossiê vão usar estes endereços.
 
 O trabalho está dividido em **5 partes**, uma para cada pessoa. Ficaram só as partes mais simples: quase todas só **leem** o banco, e todas seguem o mesmo molde das aulas (model, controller e rotas). Cada parte tem os **próprios arquivos**, então ninguém mexe no arquivo do outro e o Git não dá conflito.
